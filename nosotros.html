@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Destino Perfecto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Destino Perfecto</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html" class="active">Nosotros</a></li>
+                    <li><a href="mision.html">Misión</a></li>
+                    <li><a href="vision.html">Visión</a></li>
+                    <li><a href="contacto.html">Contáctanos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Nuestra Historia</h2>
+            <div class="content-flex">
+                <div class="text">
+                    <p>
+                        Destino Perfecto nació en 2025 de un sueño compartido de 5 adolescentes: crear una agencia de viajes donde la calidad, calidez, relajación y diversión se unieran. Lo que comenzó como un proyecto en el colegio LIMCA, se ha convertido en un referente para los conocedores de los viajes.
+                    </p>
+                    <h3>Nuestros Valores</h3>
+                    <ul>
+                        <li><strong>Calidad:</strong> Seleccionamos solo los mejores destinos y precios y cuidamos cada detalle de cada experiencia.</li>
+                        <li><strong>Pasión:</strong> Amamos lo que hacemos y queremos transmitir esa pasión en cada tour.</li>
+                        <li><strong>Comunidad:</strong> Somos una agencia que busca ayudar a sus clientes a crear nuevas memorias, una agencia para conectar y disfrutar.</li>
+                    </ul>
+
+                    <div class="carousel">
+                        <div class="slides fade">
+                          <img src="images/bali.jpg" alt="Bali">
+                        </div>
+                        <div class="slides fade">
+                          <img src="images/tokyo.jpg" alt="Tokyo">
+                        </div>
+                        <div class="slides fade">
+                          <img src="images/marruecos.jpg" alt="Marruecos">
+                        </div>
+                        <div class="slides fade">
+                          <img src="images/paris.jpg" alt="París">
+                        </div>
+                        <div class="slides fade">
+                          <img src="images/noruega.jpg" alt="Noruega">
+                        </div>
+                      
+                        <!-- Controles -->
+                        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+                      </div>
+                      
+                      <!-- Puntos indicadores -->
+                      <div class="dots-container">
+                        <span class="dot" onclick="currentSlide(1)"></span>
+                        <span class="dot" onclick="currentSlide(2)"></span>
+                        <span class="dot" onclick="currentSlide(3)"></span>
+                        <span class="dot" onclick="currentSlide(4)"></span>
+                        <span class="dot" onclick="currentSlide(5)"></span>
+                      </div>
+                      
+                      <script>
+                      let slideIndex = 0;
+                      let slideTimer;
+                      
+                      function showSlides() {
+                        const slides = document.getElementsByClassName("slides");
+                        const dots = document.getElementsByClassName("dot");
+                      
+                        for (let i = 0; i < slides.length; i++) {
+                          slides[i].style.display = "none";
+                        }
+                        slideIndex++;
+                        if (slideIndex > slides.length) { slideIndex = 1 }
+                      
+                        for (let i = 0; i < dots.length; i++) {
+                          dots[i].className = dots[i].className.replace(" active-dot", "");
+                        }
+                      
+                        slides[slideIndex-1].style.display = "block";
+                        dots[slideIndex-1].className += " active-dot";
+                        slideTimer = setTimeout(showSlides, 4000); // cada 4 segundos
+                      }
+                      
+                      function plusSlides(n) {
+                        clearTimeout(slideTimer);
+                        slideIndex += n - 1;
+                        showSlides();
+                      }
+                      
+                      function currentSlide(n) {
+                        clearTimeout(slideTimer);
+                        slideIndex = n - 1;
+                        showSlides();
+                      }
+                      
+                      document.addEventListener("DOMContentLoaded", showSlides);
+                      </script>
+                      
+
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Destino Perfecto. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

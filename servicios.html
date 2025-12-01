@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Servicios - Destino Perfecto</title>
+
+  <!-- Tipografías -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Tu CSS principal -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Estilos adicionales específicos para la sección de 6 paquetes -->
+  <style>
+    /* Contenedor interno para dar espacio al contenido dentro de .container */
+    .services-wrap {
+      margin-top: 40px;
+      margin-bottom: 60px;
+    }
+
+    /* Rejilla mejorada: 3 columnas en desktop, 2 en tablet, 1 en móvil */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1000px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    /* Tarjeta refinada */
+    .service-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), #ffffff);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(7,12,24,0.08);
+      transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+      border: 1px solid rgba(26,39,64,0.04);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(7,12,24,0.12);
+    }
+
+    /* Imagen superior con ratio consistente */
+    .service-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      display: block;
+      background: #e9eef6;
+    }
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+    }
+    .service-card:hover .service-media img {
+      transform: scale(1.06);
+    }
+
+    /* Contenido de la tarjeta */
+    .service-body {
+      padding: 18px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .service-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3A506B;
+      background: rgba(58,80,107,0.08);
+      padding: 6px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      align-self: flex-start;
+    }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin: 4px 0 0;
+      color: #0B132B;
+    }
+
+    .service-text {
+      color: #3A506B;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-top: 6px;
+      flex: 1;
+    }
+
+    /* Footer de tarjeta con botón y detalle */
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: #0B132B;
+      font-size: 16px;
+      background: linear-gradient(90deg, rgba(154,188,187,0.12), rgba(161,198,234,0.06));
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-ghost {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(58,80,107,0.12);
+      background: linear-gradient(180deg,#ffffff,#f7f9fb);
+      font-weight: 600;
+      color: #0B132B;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 10px rgba(58,80,107,0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(58,80,107,0.12);
+    }
+
+    /* Pequeño ajuste para el hero (centrado del texto) */
+    .hero .hero-content { padding: 20px; }
+
+    /* Adaptación visual si se integra con tu style.css */
+    .content-section { padding-bottom: 30px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo">
+      Destino Perfecto
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a class="active" href="servicios.html">Servicios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Viaja con estilo. Vive experiencias.</h1>
+      <p>Escoge uno de nuestros paquetes exclusivos y deja que Destino Perfecto organice cada detalle.</p>
+      <a class="cta-button" href="#paquetes">Ver paquetes</a>
+    </div>
+  </section>
+
+  <!-- Contenedor principal -->
+  <div class="container services-wrap" id="paquetes">
+
+    <!-- Introducción -->
+    <section class="content-section" style="text-align: left;">
+      <h2>Paquetes destacados</h2>
+      <p>Seis propuestas pensadas para distintos estilos de viaje: playa, aventura, cultura, ciudad y naturaleza. Todas con soporte 24/7 y opciones personalizables.</p>
+
+      <!-- Grid de 6 paquetes -->
+      <div class="services-grid" style="margin-top: 28px;">
+
+        <!-- 1 -->
+        <article class="service-card">
+          <figure class="service-media">
+            <img src="https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700" alt="Playa caribeña">
+          </figure>
+          <div class="service-body">
+            <span class="service-kicker">Playa</span>
+            <h3 class="service-title">Caribe Esencial</h3>
+            <p class="service-text">5 días en resort frente al mar, todo incluido. Perfecto para desconectar y disfrutar en pareja o familia.</p>
+            <div class="service-footer">
+              <div class="price-tag">Desde $899</div>
+              <a class="btn-ghost" href="paquete-caribe.html">Más info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="service-card">
+          <figure class="service-media">
+            <img src="https://images.pexels.com/photos/235986/pexels-photo-235986.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700" alt="Montañas Europa">
+          </figure>
+          <div class="service-body">
+            <span class="service-kicker">Aventura</span>
+            <h3 class="service-title">Aventura en Europa</h3>
+            <p class="service-text">Ruta guiada por 3 países europeos: ciudades, paisajes y experiencias locales con transporte incluido.</p>
+            <div class="service-footer">
+              <div class="price-tag">Desde $1,290</div>
+              <a class="btn-ghost" href="paquete-europa.html">Más info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="service-card">
+          <figure class="service-media">
+            <img src="https://images.pexels.com/photos/1365425/pexels-photo-1365425.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700" alt="Safari África">
+          </figure>
+          <div class="service-body">
+            <span class="service-kicker">Naturaleza</span>
+            <h3 class="service-title">Safari África</h3>
+            <p class="service-text">7 días de safari con guías expertos, alojamientos premium y safaris al amanecer y al atardecer.</p>
+            <div class="service-footer">
+              <div class="price-tag">Desde $2,350</div>
+              <a class="btn-ghost" href="paquete-safari.html">Más info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="service-card">
+          <figure class="service-media">
+            <img src="https://images.pexels.com/photos/3408353/pexels-photo-3408353.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700" alt="Tokio Japón">
+          </figure>
+          <div class="service-body">
+            <span class="service-kicker">Cultura</span>
+            <h3 class="service-title">Experiencia Japón</h3>
+            <p class="service-text">10 días recorriendo templos, gastronomía y tecnología con guías locales y transporte reservado.</p>
+            <div class="service-footer">
+              <div class="price-tag">Desde $2,100</div>
+              <a class="btn-ghost" href="paquete-japon.html">Más info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="service-card">
+          <figure class="service-media">
+            <img src="https://images.pexels.com/photos/573552/pexels-photo-573552.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700" alt="Nueva York">
+          </figure>
+          <div class="service-body">
+            <span class="service-kicker">Ciudad</span>
+            <h3 class="service-title">Escapada a Nueva York</h3>
+            <p class="service-text">4 días en la Gran Manzana: shows, museos y las calles más famosas con hotel céntrico incluido.</p>
+            <div class="service-footer">
+              <div class="price-tag">Desde $799</div>
+              <a class="btn-ghost" href="paquete-ny.html">Más info</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="service-card">
+          <figure class="service-media">
+            <img src="https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=700" alt="Machu Picchu Perú">
+          </figure>
+          <div class="service-body">
+            <span class="service-kicker">Historia</span>
+            <h3 class="service-title">Misterios del Perú</h3>
+            <p class="service-text">Explora Machu Picchu, Cusco y el Valle Sagrado en un itinerario con guías locales y alojamientos con encanto.</p>
+            <div class="service-footer">
+              <div class="price-tag">Desde $1,499</div>
+              <a class="btn-ghost" href="paquete-peru.html">Más info</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Destino Perfecto - Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
